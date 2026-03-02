@@ -1,23 +1,48 @@
-import logo from './logo.svg';
+//CSS
 import './App.css';
 
+//React
+import { useCallback,useEffect,useState } from 'react';
+
+//data
+import { wordsList } from './data/words';
+
+//conponents
+import StartScreen from './components/StartScreen';
+import GameOver from './components/GameOver';
+import Game from './components/Game';
+
+const stages = [
+  {id:1, name:"start"},
+  {id:2, name:"game"},
+  {id:3,name:"end"},
+];
+
+
 function App() {
+  const [gameStage, setGameStage] = useState(stages[0].name);
+  const [words] = useState(wordsList);
+
+  //Função para começar o jogo
+  const startGame = () => {
+    setGameStage(stages[1].name);
+  };
+
+  //process the letter input
+  const verifyLetter = () => {
+  setGameStage(stages[2].name);
+};
+//restart the game
+
+const retray = () => {
+  setGameStage(stages[0].name);
+};
+  
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {gameStage === "start" && <StartScreen startGame={startGame} />}
+      {gameStage === "game" && <Game verifyLetter={verifyLetter} />}
+      {gameStage === "end" && <GameOver retray={retray} />}
     </div>
   );
 }
